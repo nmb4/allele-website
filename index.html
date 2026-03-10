@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ALLELE — A next-generation prompt studio with Helix memory for iterative AI prompt refinement.">
+    <meta name="theme-color" content="#08070B">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="ALLELE — Prompt Studio">
+    <meta property="og:description" content="Your AI prompt workspace with Helix memory for iterative refinement.">
+    <meta property="og:type" content="website">
+    
+    <title>ALLELE — Prompt Studio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <canvas id="particle-field"></canvas>
+    <div class="background-system">
+        <div class="light-leak"></div>
+        <div class="light-leak-secondary"></div>
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+        <div class="ambient-orb ambient-orb-3"></div>
+        <div class="smoked-glass"></div>
+        <div class="vignette"></div>
+    </div>
+    <div class="noise"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-mark">
+                <svg viewBox="0 0 30 30" fill="none">
+                    <path d="M7 5 C7 5 11 10 15 10 C19 10 23 5 23 5" stroke="url(#lg)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M7 12 C7 12 11 17 15 17 C19 17 23 12 23 12" stroke="url(#lg)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M7 19 C7 19 11 24 15 24 C19 24 23 19 23 19" stroke="url(#lg)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <circle cx="7" cy="5" r="1.8" fill="url(#lg)"/>
+                    <circle cx="23" cy="12" r="1.8" fill="url(#lg)"/>
+                    <circle cx="7" cy="19" r="1.8" fill="url(#lg)"/>
+                    <defs>
+                        <linearGradient id="lg" x1="0" y1="0" x2="30" y2="30">
+                            <stop offset="0" stop-color="#E8965C"/>
+                            <stop offset="0.4" stop-color="#E882B4"/>
+                            <stop offset="1" stop-color="#B482DC"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            allele
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#helix">Helix</a></li>
+            <li><a href="https://github.com/allele">GitHub</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">Prompt Studio</div>
+                <h1>
+                    <span class="line line-default">Evolve your</span>
+                    <span class="line line-accent">prompts like DNA</span>
+                </h1>
+                <p class="hero-subtitle">
+                    ALLELE is a prompt engineering studio that goes beyond simple libraries.
+                    Enhance, evolve, and inherit — your prompts learn and adapt.
+                </p>
+                <div class="hero-actions">
+                    <a href="#features" class="btn btn-primary">Start evolving</a>
+                    <a href="https://github.com/allele" class="btn btn-secondary">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- The Prompt Chrysalis -->
+            <div class="hero-visual">
+                <!-- Glass container effect -->
+                <div class="chrysalis-container"></div>
+
+                <!-- Ambient warm particles -->
+                <div class="ambient-particles">
+                    <div class="ambient-particle ambient-particle-1"></div>
+                    <div class="ambient-particle ambient-particle-2"></div>
+                    <div class="ambient-particle ambient-particle-3"></div>
+                    <div class="ambient-particle ambient-particle-4"></div>
+                    <div class="ambient-particle ambient-particle-5"></div>
+                </div>
+
+                <!-- Orbital accent rings -->
+                <div class="chrysalis-orbit chrysalis-orbit-1"></div>
+                <div class="chrysalis-orbit chrysalis-orbit-2"></div>
+
+                <div class="chrysalis">
+                    <div class="chrysalis-layer chrysalis-layer-5"></div>
+                    <div class="chrysalis-layer chrysalis-layer-4"></div>
+                    <div class="chrysalis-layer chrysalis-layer-3"></div>
+                    <div class="chrysalis-layer chrysalis-layer-2"></div>
+                    <div class="chrysalis-layer chrysalis-layer-1"></div>
+                </div>
+
+                <!-- Floating text fragments -->
+                <span class="chrysalis-text chrysalis-text-1">enhance</span>
+                <span class="chrysalis-text chrysalis-text-2">evolve</span>
+                <span class="chrysalis-text chrysalis-text-3">inherit</span>
+                <span class="chrysalis-text chrysalis-text-4">mutate</span>
+                <span class="chrysalis-text chrysalis-text-5">breed</span>
+
+                <!-- Specimen cards — reworked with left accent instead of gradient top -->
+                <div class="specimen-card specimen-card-1">
+                    <div class="specimen-accent specimen-accent-pink"></div>
+                    <div class="specimen-info">
+                        <div class="specimen-label">Generations</div>
+                        <div class="specimen-value" id="gen-counter">847</div>
+                    </div>
+                </div>
+
+                <div class="specimen-card specimen-card-2">
+                    <div class="specimen-accent specimen-accent-purple"></div>
+                    <div class="specimen-info">
+                        <div class="specimen-label">Helix Status</div>
+                        <div class="specimen-status">
+                            <span class="status-dot"></span>
+                            <span>Learning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specimen-card specimen-card-3">
+                    <div class="specimen-accent specimen-accent-orange"></div>
+                    <div class="specimen-info">
+                        <div class="specimen-label">Fitness</div>
+                        <div class="specimen-value">98.7%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="reveal">
+            <div class="section-header">
+                <div class="section-label">// Features</div>
+                <h2 class="section-title">The genetic toolkit</h2>
+            </div>
+            <div class="features-grid">
+                <!-- Card 1 — wide -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        </div>
+                        <span class="feature-badge badge-core">Core</span>
+                    </div>
+                    <h3 class="feature-name">Prompt Enhancement</h3>
+                    <p class="feature-desc">AI-powered prompt improvement that analyzes structure, clarity, and effectiveness. Your prompts get sharper with every generation.</p>
+                    <div class="feature-tags">
+                        <span class="tag">AI-Powered</span>
+                        <span class="tag">Real-time</span>
+                        <span class="tag">Adaptive</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/><path d="M8 12l3 3 5-5"/></svg>
+                        </div>
+                        <span class="feature-badge badge-evolution">Evolution</span>
+                    </div>
+                    <h3 class="feature-name">Iterative Evolution</h3>
+                    <p class="feature-desc">Watch prompts evolve through generations. Each iteration inherits the best traits from its ancestors.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Genetic</span>
+                        <span class="tag">Iterative</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        </div>
+                        <span class="feature-badge badge-helix">Helix</span>
+                    </div>
+                    <h3 class="feature-name">Memory System</h3>
+                    <p class="feature-desc">The Helix subsystem stores genetic traits — style preferences, patterns, semantic tendencies — and passes them on.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Inheritance</span>
+                        <span class="tag">Memory</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <span class="feature-badge badge-analysis">Analysis</span>
+                    </div>
+                    <h3 class="feature-name">Trait Detection</h3>
+                    <p class="feature-desc">Automatically identifies dominant alleles in your writing — structural patterns, tone, semantic fingerprints.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Pattern</span>
+                        <span class="tag">Detection</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22c-4.97 0-9-2.69-9-6v-4"/><path d="M12 14c-4.97 0-9-2.69-9-6s4.03-6 9-6 9 2.69 9 6"/><path d="M21 12v4c0 3.31-4.03 6-9 6"/><path d="M21 8v4"/></svg>
+                        </div>
+                        <span class="feature-badge badge-breeding">Breeding</span>
+                    </div>
+                    <h3 class="feature-name">Offspring Generation</h3>
+                    <p class="feature-desc">Breed prompts together. Combine the best traits from multiple parents to create optimized offspring.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Crossover</span>
+                        <span class="tag">Selection</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+                        </div>
+                        <span class="feature-badge badge-aspect">Aspect-DNA</span>
+                    </div>
+                    <h3 class="feature-name">Viewpoint Mapping</h3>
+                    <p class="feature-desc">Prompts carry DNA-like aspects — viewpoints encoded as sequences that define their unique perspective.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Semantic</span>
+                        <span class="tag">Encoding</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Studio — Editor Showcase -->
+        <section id="studio" class="studio-section reveal">
+            <div class="studio-header">
+                <div class="section-label">// The Studio</div>
+                <h2 class="section-title">Your prompt workspace</h2>
+                <p class="studio-subtitle">Write, enhance, iterate. The Helix memory panel keeps your style preferences visible while you craft prompts that evolve with every generation.</p>
+            </div>
+
+            <div class="editor-mockup">
+                <!-- Editor Header -->
+                <div class="editor-header">
+                    <div class="editor-window-controls">
+                        <div class="editor-window-btn close"></div>
+                        <div class="editor-window-btn minimize"></div>
+                        <div class="editor-window-btn maximize"></div>
+                    </div>
+                    <div class="editor-tabs">
+                        <button class="editor-tab active">prompt_v3.allele</button>
+                        <button class="editor-tab">generation_2.allele</button>
+                    </div>
+                    <div class="editor-actions">
+                        <button class="editor-action-btn">History</button>
+                        <button class="editor-action-btn primary">Enhance →</button>
+                    </div>
+                </div>
+
+                <!-- Editor Body -->
+                <div class="editor-body">
+                    <div class="editor-main">
+                        <div class="editor-textarea" contenteditable="true" spellcheck="false">Write a story about a character who discovers they can see the emotional residue left behind in places where strong feelings once existed. The character is a historian who uses this ability to understand historical events more deeply.</div>
+                        <div class="editor-status">
+                            <div class="editor-shortcuts">
+                                <div class="editor-shortcut">
+                                    <kbd>⌘</kbd>
+                                    <span>+</span>
+                                    <kbd>Enter</kbd>
+                                    <span>Enhance</span>
+                                </div>
+                                <div class="editor-shortcut">
+                                    <kbd>⌘</kbd>
+                                    <span>+</span>
+                                    <kbd>E</kbd>
+                                    <span>Evolve</span>
+                                </div>
+                            </div>
+                            <span>Gen 3 • 847 tokens</span>
+                        </div>
+                    </div>
+
+                    <!-- Helix Sidebar -->
+                    <div class="helix-sidebar">
+                        <div class="helix-sidebar-header">
+                            <svg class="helix-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                            </svg>
+                            <span class="helix-sidebar-title">Helix Memory</span>
+                        </div>
+
+                        <div class="helix-memory-item">
+                            <div class="helix-memory-label">Style Preference</div>
+                            <div class="helix-memory-value">Literary, atmospheric</div>
+                            <div class="helix-memory-bar">
+                                <div class="helix-memory-fill orange"></div>
+                            </div>
+                        </div>
+
+                        <div class="helix-memory-item">
+                            <div class="helix-memory-label">Structure Pattern</div>
+                            <div class="helix-memory-value">Character-driven openings</div>
+                            <div class="helix-memory-bar">
+                                <div class="helix-memory-fill pink"></div>
+                            </div>
+                        </div>
+
+                        <div class="helix-memory-item">
+                            <div class="helix-memory-label">Semantic Tendency</div>
+                            <div class="helix-memory-value">Historical + mystical blend</div>
+                            <div class="helix-memory-bar">
+                                <div class="helix-memory-fill purple"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Before/After Comparison -->
+                <div class="comparison-view">
+                    <div class="comparison-pane">
+                        <div class="comparison-label">Original</div>
+                        <div class="comparison-content">
+                            Write a story about someone who can see emotions in places. They're a historian.
+                        </div>
+                    </div>
+                    <div class="comparison-pane">
+                        <div class="comparison-label">Enhanced</div>
+                        <div class="comparison-content">
+                            Write a <span class="added">literary</span> story about a character who discovers they can <span class="added">perceive the emotional residue</span> left behind in places where <span class="added">profound feelings once existed</span>. The character is a <span class="added">passionate</span> historian who <span class="added">leverages this ability to uncover hidden dimensions of</span> historical events.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy — REWORKED with genetic strand visual -->
+        <section id="philosophy" class="philosophy reveal">
+            <div class="philosophy-content">
+                <div class="section-header" style="text-align: left;">
+                    <div class="section-label">// Philosophy</div>
+                    <h2 class="section-title">Genetic thinking</h2>
+                </div>
+                <p class="philosophy-text">
+                    Prompts aren't static text — they're <strong>living constructs</strong>.
+                    They carry genetic information. They <span class="gradient-word">evolve</span>. They <span class="gradient-word">inherit</span> traits.
+                    <br><br>
+                    ALLELE doesn't just store prompts. It <strong>breeds</strong> better ones through
+                    <span class="gradient-word">genetic selection</span>.
+                </p>
+            </div>
+            <div class="philosophy-visual">
+                <div class="strand-glow"></div>
+                <div class="strand-container">
+                    <canvas id="strand-canvas"></canvas>
+                    <span class="strand-label strand-label-1">style</span>
+                    <span class="strand-label strand-label-2">structure</span>
+                    <span class="strand-label strand-label-3">semantics</span>
+                    <span class="strand-label strand-label-4">tone</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Helix — REWORKED: Integrated subsystem, not a separate product card -->
+        <section id="helix" class="helix-section reveal">
+            <div class="helix-bg-glow"></div>
+            <div class="helix-layout">
+                <div class="helix-content">
+                    <div class="helix-eyebrow">
+                        <span class="helix-eyebrow-line"></span>
+                        Subsystem
+                    </div>
+                    <h2 class="helix-title">
+                        The <span class="helix-name">Helix</span> memory architecture
+                    </h2>
+                    <p class="helix-desc">
+                        Where alleles are stored and transmitted. Helix is the genetic inheritance mechanism inside Allele — it records dominant traits, style preferences, and structural patterns, then passes them to every new generation of prompts.
+                    </p>
+                    <div class="helix-traits">
+                        <div class="helix-trait">
+                            <div class="helix-trait-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>
+                            </div>
+                            <span>Stores genetic traits across prompt generations</span>
+                        </div>
+                        <div class="helix-trait">
+                            <div class="helix-trait-icon">
+                                <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>
+                            </div>
+                            <span>Identifies dominant alleles in your writing style</span>
+                        </div>
+                        <div class="helix-trait">
+                            <div class="helix-trait-icon">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            </div>
+                            <span>Inherits and evolves patterns over time</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="helix-visual">
+                    <div class="helix-diagram">
+                        <div class="helix-ring helix-ring-1">
+                            <div class="helix-node"></div>
+                        </div>
+                        <div class="helix-ring helix-ring-2">
+                            <div class="helix-node"></div>
+                        </div>
+                        <div class="helix-ring helix-ring-3">
+                            <div class="helix-node"></div>
+                        </div>
+                        <div class="helix-core">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M12 8v8M8 12h8"/></svg>
+                        </div>
+                        <span class="helix-data-label helix-data-label-1">style_prefs</span>
+                        <span class="helix-data-label helix-data-label-2">struct_patterns</span>
+                        <span class="helix-data-label helix-data-label-3">sem_tendencies</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">allele</div>
+                <ul class="footer-links">
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Lore</a></li>
+                    <li><a href="#">Helix</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">2025 ALLELE</div>
+        </div>
+    </footer>
+
+
+    <svg style="display: none;">
+        <defs>
+            <filter id="organic-blob">
+                <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="1" result="noise">
+                    <animate attributeName="seed" from="1" to="100" dur="40s" repeatCount="indefinite" />
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" />
+            </filter>
+        </defs>
+    </svg>
+
+    <script src="src/js/main.js" defer></script>
+</body>
+</html>
